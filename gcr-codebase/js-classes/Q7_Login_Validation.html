@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q7 - Login Validation</title>
+<style>
+body{font-family:Arial;max-width:500px;margin:40px auto;padding:20px;background:#f5f7fb}
+form{background:white;padding:22px;border-radius:12px}label{display:block;margin-top:14px}
+input{width:100%;box-sizing:border-box;padding:10px;margin-top:6px;border:2px solid #aaa;border-radius:6px}
+input.valid{border-color:green}input.invalid{border-color:#c00}.error{color:#c00;font-size:13px;min-height:16px}
+button{margin-top:18px;padding:10px 18px}
+</style></head><body>
+<h2>Login Form Validation</h2><form id="loginForm" novalidate>
+<label>Username<input id="username" autocomplete="username"></label><div class="error" id="usernameError"></div>
+<label>Password<input id="password" type="password" autocomplete="current-password"></label><div class="error" id="passwordError"></div>
+<button type="submit">Login</button><p id="result" aria-live="polite"></p>
+</form>
+<script>
+"use strict";
+const usernameRule=/^.{5,}$/;
+const passwordRules=[
+ {rule:/.{8,}/,message:"Password must be at least 8 characters."},
+ {rule:/[0-9]/,message:"Password must include a number."},
+ {rule:/[A-Z]/,message:"Password must include an uppercase letter."},
+ {rule:/[a-z]/,message:"Password must include a lowercase letter."},
+ {rule:/[^A-Za-z0-9]/,message:"Password must include a special character."}
+];
+function validateUsername(){
+ const field=document.getElementById("username"),ok=usernameRule.test(field.value);
+ field.classList.toggle("valid",ok);field.classList.toggle("invalid",!ok);
+ document.getElementById("usernameError").textContent=ok?"":"Username must contain at least 5 characters.";
+ return ok;
+}
+function validatePassword(){
+ const field=document.getElementById("password");
+ const errors=passwordRules.filter(item=>!item.rule.test(field.value)).map(item=>item.message);
+ const ok=errors.length===0;field.classList.toggle("valid",ok);field.classList.toggle("invalid",!ok);
+ document.getElementById("passwordError").textContent=errors.join(" ");
+ return ok;
+}
+document.getElementById("username").addEventListener("input",validateUsername);
+document.getElementById("password").addEventListener("input",validatePassword);
+document.getElementById("loginForm").addEventListener("submit",event=>{
+ event.preventDefault();const ok=validateUsername()&&validatePassword();
+ const result=document.getElementById("result");result.textContent=ok?"Login validation successful!":"Please correct the errors.";
+ result.style.color=ok?"green":"#c00";
+ console.log(result.textContent);
+});
+</script></body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q2 - Student Form Validator</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:520px;margin:35px auto;padding:20px;background:#f5f7fb}
+form{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #0001}
+label{display:block;margin-top:13px;font-weight:600}input{box-sizing:border-box;width:100%;padding:10px;margin-top:6px;border:2px solid #bbb;border-radius:6px}
+input.valid{border-color:green}input.invalid{border-color:#d22}.error{color:#c00;font-size:13px;min-height:16px}
+button{margin-top:18px;padding:10px 18px;cursor:pointer}#result{font-weight:bold}
+</style></head>
+<body>
+<h2>Student Registration</h2>
+<form id="studentForm" novalidate>
+<label>Name<input id="name" autocomplete="name"></label><div class="error" id="nameError"></div>
+<label>Email<input id="email" type="email" autocomplete="email"></label><div class="error" id="emailError"></div>
+<label>Phone<input id="phone" inputmode="numeric" maxlength="10"></label><div class="error" id="phoneError"></div>
+<label>Password<input id="password" type="password"></label><div class="error" id="passwordError"></div>
+<button type="submit">Register</button><p id="result" aria-live="polite"></p>
+</form>
+<script>
+"use strict";
+const rules = {
+ name: /^[A-Za-z]+(?:[ ]+[A-Za-z]+)*$/,
+ email: /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/,
+ phone: /^\d{10}$/,
+ password: /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/
+};
+const messages = {
+ name:"Enter alphabets only.", email:"Enter a valid email address.",
+ phone:"Phone number must contain exactly 10 digits.",
+ password:"Password needs at least one uppercase letter, one number and one special character."
+};
+function validate(id){
+ const field=document.getElementById(id), error=document.getElementById(id+"Error");
+ const valid=rules[id].test(field.value.trim());
+ field.classList.toggle("valid",valid); field.classList.toggle("invalid",!valid);
+ error.textContent=valid?"":messages[id]; return valid;
+}
+Object.keys(rules).forEach(id=>document.getElementById(id).addEventListener("input",()=>validate(id)));
+document.getElementById("studentForm").addEventListener("submit",event=>{
+ event.preventDefault(); const valid=Object.keys(rules).map(validate).every(Boolean);
+ document.getElementById("result").textContent=valid?"Registration successful!":"Please correct the highlighted fields.";
+ document.getElementById("result").style.color=valid?"green":"#c00";
+ if(valid) console.log("Student registration:",{name:name.value,email:email.value,phone:phone.value});
+});
+</script></body></html>

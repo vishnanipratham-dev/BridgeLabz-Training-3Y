@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q8 - Dynamic Object Updater</title>
+<style>
+body{font-family:Arial;max-width:520px;margin:35px auto;padding:20px;background:#f5f7fb}
+form,pre{background:white;padding:22px;border-radius:12px}label{display:block;margin-top:12px}
+input{width:100%;box-sizing:border-box;padding:10px;margin-top:5px;border:1px solid #aaa;border-radius:6px}
+button{margin-top:16px;padding:10px 18px}pre{white-space:pre-wrap}
+</style></head><body>
+<h2>Dynamic Object Updater</h2><form id="userForm">
+<label>Name<input id="name" value="John" required></label>
+<label>Email<input id="email" type="email" value="john@mail.com" required></label>
+<label>Age<input id="age" type="number" min="0" value="21" required></label>
+<button type="submit">Update User</button>
+</form><h3>Updated User Object</h3><pre id="output"></pre>
+<script>
+"use strict";
+const user={name:"John",email:"john@mail.com",age:21};
+function renderUser(){document.getElementById("output").textContent=JSON.stringify(user,null,2);}
+renderUser();
+document.getElementById("userForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const age=Number(document.getElementById("age").value);
+ if(!Number.isInteger(age)||age<0){alert("Enter a valid non-negative whole-number age.");return;}
+ user.name=document.getElementById("name").value.trim();
+ user.email=document.getElementById("email").value.trim();
+ user.age=age;
+ renderUser();
+ console.log("Updated user:",user);
+});
+</script></body></html>

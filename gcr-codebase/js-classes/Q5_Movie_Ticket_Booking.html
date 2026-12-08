@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q5 - Movie Ticket Booking</title>
+<style>
+body{font-family:Arial;max-width:520px;margin:35px auto;padding:20px;background:#f5f7fb}
+form,.ticket{background:white;padding:22px;border-radius:12px;margin-bottom:18px}
+label{display:block;margin-top:12px}input{width:100%;box-sizing:border-box;padding:10px;margin-top:5px;border:2px solid #aaa;border-radius:6px}
+input.valid{border-color:green}input.invalid{border-color:#c00}.error{color:#c00;font-size:13px;min-height:16px}
+button{margin-top:15px;padding:10px 18px}
+</style></head><body>
+<h2>Movie Ticket Booking</h2>
+<form id="bookingForm" novalidate>
+<label>Name<input id="name"></label><div class="error" id="nameError"></div>
+<label>Email<input id="email" type="email"></label><div class="error" id="emailError"></div>
+<label>Seats (1–10)<input id="seats" type="number" min="1" max="10"></label><div class="error" id="seatsError"></div>
+<button type="submit">Book Tickets</button><p id="message" aria-live="polite"></p>
+</form><section class="ticket" id="ticket" hidden></section>
+<script>
+"use strict";
+const validators={
+ name:value=>/^[A-Za-z]+(?:[ ]+[A-Za-z]+)*$/.test(value.trim()),
+ email:value=>/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(value.trim()),
+ seats:value=>/^(?:[1-9]|10)$/.test(value.trim())
+};
+const errorText={name:"Name must contain alphabets only.",email:"Enter a valid email address.",seats:"Choose between 1 and 10 seats."};
+function check(id){
+ const field=document.getElementById(id),ok=validators[id](field.value);
+ field.classList.toggle("valid",ok);field.classList.toggle("invalid",!ok);
+ document.getElementById(id+"Error").textContent=ok?"":errorText[id];return ok;
+}
+document.getElementById("bookingForm").addEventListener("submit",event=>{
+ event.preventDefault();const ids=Object.keys(validators);
+ if(!ids.map(check).every(Boolean)){document.getElementById("message").textContent="Please fix the errors.";return;}
+ const booking={name:document.getElementById("name").value.trim(),email:document.getElementById("email").value.trim(),seats:Number(document.getElementById("seats").value)};
+ const ticket=document.getElementById("ticket");ticket.hidden=false;
+ ticket.textContent=`Booking Confirmed\nName: ${booking.name}\nEmail: ${booking.email}\nSeats: ${booking.seats}`;
+ document.getElementById("message").textContent="Booking successful!";
+ console.log("Booking object:",booking);
+});
+</script></body></html>
