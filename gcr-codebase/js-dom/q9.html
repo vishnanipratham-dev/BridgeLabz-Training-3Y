@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Q9 Form Submit Blocker</title>
+<style>body{font-family:Arial;max-width:500px;margin:35px auto;padding:20px}label{display:block;margin-top:12px}
+input{box-sizing:border-box;width:100%;padding:10px;margin-top:5px;border:1px solid #999}
+.error{color:#c00;font-size:13px;min-height:16px}button{padding:10px;margin-top:15px}#success{color:green;font-weight:bold}</style></head>
+<body><h2>Q9 - Form Submit Blocker</h2><form id="form" novalidate>
+<label>Name<input id="name"></label><div class="error" id="nameError"></div>
+<label>Email<input id="email" type="text"></label><div class="error" id="emailError"></div>
+<label>Password<input id="password" type="password"></label><div class="error" id="passwordError"></div>
+<button type="submit">Submit</button><p id="success"></p></form><script src="q9.js"></script></body></html>

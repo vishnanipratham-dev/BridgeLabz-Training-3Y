@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Q5 Image Gallery</title>
+<style>
+body{font-family:Arial;margin:30px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:700px}
+.gallery img{width:100%;height:150px;object-fit:cover;cursor:pointer;border-radius:8px}
+#modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center}
+#modal[hidden]{display:none}#modalContent{background:white;padding:12px;border-radius:8px;max-width:85%;max-height:85%}
+#largeImage{max-width:100%;max-height:75vh;display:block}
+</style></head><body><h2>Q5 - Image Gallery</h2><div class="gallery" id="gallery">
+<img src="https://picsum.photos/id/1015/400/300" alt="Mountain river">
+<img src="https://picsum.photos/id/1025/400/300" alt="Dog">
+<img src="https://picsum.photos/id/1035/400/300" alt="Forest">
+<img src="https://picsum.photos/id/1043/400/300" alt="Coast">
+<img src="https://picsum.photos/id/106/400/300" alt="Lake">
+<img src="https://picsum.photos/id/1074/400/300" alt="Nature">
+</div><div id="modal" hidden><div id="modalContent"><button id="closeButton">Close</button><img id="largeImage" alt="Large preview"></div></div>
+<script src="q5.js"></script></body></html>
